@@ -48,3 +48,8 @@ Next, I showcase the estimated trajectories for three sequences from the SLAM pi
 <img src='{{ site.baseurl }}/assets/img/kitti_02_slam_2d.svg' onerror="this.src='{{ site.baseurl }}/assets/img/kitti_02_slam_2d.png'">
 <img src='{{ site.baseurl }}/assets/img/kitti_05_slam_2d.svg' onerror="this.src='{{ site.baseurl }}/assets/img/kitti_05_slam_2d.png'">
 <img src='{{ site.baseurl }}/assets/img/kitti_07_slam_2d.svg' onerror="this.src='{{ site.baseurl }}/assets/img/kitti_07_slam_2d.png'">
+
+## References
+
+- Geiger, A., Lenz, P., & Urtasun, R. (2012). *Are we ready for autonomous driving? The KITTI Vision Benchmark Suite*. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 3354–3361.
+- Geiger, A., Lenz, P., Stiller, C., & Urtasun, R. (2013). *Vision meets robotics: The KITTI dataset*. The International Journal of Robotics Research (IJRR), 32(11), 1231–1237.

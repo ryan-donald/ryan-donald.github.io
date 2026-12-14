@@ -47,7 +47,7 @@ print(f"Using device: {device}")
 
     Using device: cuda
 
-The cell below implements the Actor network and the Critic network. The Actor network inputs an 84x84x4 state representing four stacked 84x84 gray scale images from the environment, and outputs a softmax layer representing the probabilities for each action in the policy. The Critic network inputs the same 84x84x4 state representing four stacked 84x84 gray scale images from the environment, and outputs a single value based upon the state.
+The cell below implements the Actor network and the Critic network using the Nature DQN CNN architecture (Mnih et al., 2015). The Actor network inputs an 84x84x4 state representing four stacked 84x84 gray scale images from the environment, and outputs a softmax layer representing the probabilities for each action in the policy. The Critic network inputs the same 84x84x4 state representing four stacked 84x84 gray scale images from the environment, and outputs a single value based upon the state.
 
 The state is represented as four consecutive 84x84 gray scale images from the environment for a few reasons:
 
@@ -368,3 +368,9 @@ def run_trained_agents():
 # run_ppo_atari()
 run_trained_agents()
 ```
+
+## References
+
+- Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). *Proximal Policy Optimization Algorithms*. [arXiv:1707.06347](https://arxiv.org/abs/1707.06347).
+- Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). *Human-level control through deep reinforcement learning*. Nature, 518, 529–533.
+- Huang, S., Dossa, R. F. J., Ye, C., Braga, J., Chakraborty, D., Mehta, K., & Araújo, J. G. (2022). *CleanRL: High-quality Single-file Implementations of Deep Reinforcement Learning Algorithms*. JMLR, 23(274), 1–18 ([`vwxyzjn/cleanrl`](https://github.com/vwxyzjn/cleanrl)) — Atari PPO hyperparameter defaults.

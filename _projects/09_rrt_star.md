@@ -7,7 +7,7 @@ importance: 3
 category: Robotics
 ---
 
-I spent time investigating and researching the differences between RRT (Rapidly Exploring Random Tree), an algorithm I learned during an undergraduate robotics course which I also ended up as a Grader for, and a more improved solution intended to find better solutions, RRT\* (Rapidly Exploring Random Tree Star). I vaguely knew that RRT* tended to result in better solutions, and that it was a more common path planning algorithm in robotics, but I did not know the details.
+I spent time investigating and researching the differences between RRT (Rapidly Exploring Random Tree), an algorithm I learned during an undergraduate robotics course which I also ended up as a Grader for, and a more improved solution intended to find better solutions, RRT\* (Rapidly Exploring Random Tree Star; Karaman & Frazzoli, 2011). I vaguely knew that RRT* tended to result in better solutions, and that it was a more common path planning algorithm in robotics, but I did not know the details.
 
 In my research, I found that the two algorithms are very similar, with two key differences. The first of these is the largest, in that after sampling a new point and steering that point to the closest point, RRT* then rewires the tree by checking the local nodes, to see if any existing paths can be optimized by traversing through the new node. After a large number of samples, this allows the tree to tend towards the shortest straight line path from the start to any node. Second, typically in RRT once you find a path to the goal, you stop sampling as it is unlikely your path will get much better. In RRT*, due to the rewiring, after finding a path to the goal, you continue sampling as with more samples, the closer your path gets to the optimal path to the goal.
 
@@ -599,3 +599,7 @@ animated_rrt = animation.FuncAnimation(fig, animate, fargs=(rrt_star, ax, 0), fr
 
 plt.show()
 ```
+
+## References
+
+- Karaman, S., & Frazzoli, E. (2011). *Sampling-based algorithms for optimal motion planning*. The International Journal of Robotics Research (IJRR), 30(7), 846–894.

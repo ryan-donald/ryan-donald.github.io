@@ -15,9 +15,9 @@ My implementation of PPO can be found [here](https://github.com/ryan-donald/ppo)
 
 My implementation already worked across a number of standard Gymnasium environments including Atari Pong However, the tasks within Isaac Lab are significantly more difficult for an agent to learn and as a result a number of issues in my implementation came to light.
 
-1. I was already using orthogonal initialization, which I had found out I drastically improved performance on the Atari environments, but I had missed that the output layer needs a different gain from the rest of the network, 0.01 for the actor and 1 for the critic.
+1. I was already using orthogonal initialization, which I had found out drastically improved performance on the Atari environments, but I had missed that the output layer needs a different gain from the rest of the network—0.01 for the actor and 1 for the critic (as documented in [Huang et al., *The 37 Implementation Details of PPO*](https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/)).
 
-2. I was initially using a constant learning rate, and a scheduled cosine learning rate decay during training. I found during my research that adaptive learning rate schedulers are also used, which increase or decrease the learning rate based on the KL values for a specific update. This type of scheduler applies a pressure to the agent against convergence which may seem like backwards thinking, but in practice it helps prevent the agent from converging to a non-optimal policy.
+2. I was initially using a constant learning rate, and a scheduled cosine learning rate decay during training. I found during my research, particularly in [`rsl_rl`](https://github.com/leggedrobotics/rsl_rl), that adaptive learning rate schedulers are also used, which increase or decrease the learning rate based on the KL values for a specific update. This type of scheduler applies a pressure to the agent against convergence which may seem like backwards thinking, but in practice it helps prevent the agent from converging to a non-optimal policy.
 
 3. I had been using min/max normalization on my observations, but this requires an observation space that is bounded. These environments do not have defined bounds for every observation, such as object positions or goal positions. I switched to a running mean and variance estimator, using the Welford's algorithm implementation which other libraries also use, as it is an efficient method of calculating the running mean and std deviation of the distribution.
 
@@ -164,7 +164,7 @@ In the Ant task, my library clearly outperforms the others in this small benchma
 
 ## What else I have trained with it
 
-The plots below show the training progress across the range of Isaac Lab environments (and one mjlab environment, the MicroDuck swizzle at the bottom) I have used this implementation on:
+The plots below show the training progress across the range of Isaac Lab environments (and one mjlab environment, the MicroDuck swizzle task from Pollen Robotics' [`microduck_rl`](https://github.com/pollen-robotics/microduck_rl), at the bottom) I have used this implementation on:
 
 <p float="left">
   <img src='{{ site.baseurl }}/assets/img/training_plot_episodes_Isaac-Reach-SO-ARM101-v0.png' width='49%'> <video src='{{ site.baseurl }}/assets/img/isaac_reach_so101.mp4' width="49%" style="vertical-align: middle" autoplay loop muted playsinline></video>
